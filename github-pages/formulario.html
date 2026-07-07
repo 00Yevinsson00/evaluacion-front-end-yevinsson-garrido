@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Evaluación 03 - Formulario de Registro">
+    <meta name="author" content="Estudiante INACAP">
+    <title>Evaluación 03 - Formulario de Registro | Aplicación Web</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome para iconos -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-chart-table"></i>
+                <strong>EV03</strong>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">
+                            <i class="fas fa-home"></i> Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="/formulario">
+                            <i class="fas fa-edit"></i> Formulario
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main>
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <!-- Encabezado de página -->
+                    <div class="page-header">
+                        <h1 class="page-title">
+                            <i class="fas fa-user-plus"></i> Formulario de Registro
+                        </h1>
+                        <p class="page-subtitle">
+                            Completa todos los campos requeridos para registrar un nuevo usuario. 
+                            Todos los campos son obligatorios y serán validados automáticamente.
+                        </p>
+                    </div>
+
+                    <!-- Alertas de estado -->
+                    <div id="alertContainer"></div>
+
+                    <!-- Formulario -->
+                    <div class="card shadow-lg">
+                        <div class="card-header">
+                            <i class="fas fa-clipboard-list"></i> Datos del Usuario
+                        </div>
+                        <div class="card-body">
+                            <form id="formularioRegistro" name="formularioRegistro" novalidate>
+                                <!-- Campo Nombre -->
+                                <div class="form-group">
+                                    <label for="nombre" class="form-label">
+                                        <i class="fas fa-user"></i> Nombre
+                                        <span class="required">*</span>
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        class="form-control" 
+                                        id="nombre" 
+                                        name="nombre" 
+                                        placeholder="Ingresa tu nombre completo"
+                                        autocomplete="name"
+                                        required>
+                                    <div class="invalid-feedback" id="errorNombre"></div>
+                                </div>
+
+                                <!-- Campo Usuario -->
+                                <div class="form-group">
+                                    <label for="usuario" class="form-label">
+                                        <i class="fas fa-at"></i> Usuario
+                                        <span class="required">*</span>
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        class="form-control" 
+                                        id="usuario" 
+                                        name="usuario" 
+                                        placeholder="Ingresa tu nombre de usuario (sin espacios)"
+                                        autocomplete="username"
+                                        required>
+                                    <div class="invalid-feedback" id="errorUsuario"></div>
+                                </div>
+
+                                <!-- Campo Fecha de Ingreso -->
+                                <div class="form-group">
+                                    <label for="fechaIngreso" class="form-label">
+                                        <i class="fas fa-calendar"></i> Fecha de Ingreso
+                                        <span class="required">*</span>
+                                    </label>
+                                    <input 
+                                        type="date" 
+                                        class="form-control" 
+                                        id="fechaIngreso" 
+                                        name="fechaIngreso"
+                                        required>
+                                    <div class="invalid-feedback" id="errorFecha"></div>
+                                    <small class="form-text text-muted">
+                                        Formato: DD/MM/YYYY
+                                    </small>
+                                </div>
+
+                                <!-- Campo Email -->
+                                <div class="form-group">
+                                    <label for="email" class="form-label">
+                                        <i class="fas fa-envelope"></i> Email
+                                        <span class="required">*</span>
+                                    </label>
+                                    <input 
+                                        type="email" 
+                                        class="form-control" 
+                                        id="email" 
+                                        name="email" 
+                                        placeholder="usuario@servidor.com"
+                                        autocomplete="email"
+                                        required>
+                                    <div class="invalid-feedback" id="errorEmail"></div>
+                                    <small class="form-text text-muted">
+                                        Ejemplo: usuario@empresa.com
+                                    </small>
+                                </div>
+
+                                <!-- Campo Sitio Web -->
+                                <div class="form-group">
+                                    <label for="sitioWeb" class="form-label">
+                                        <i class="fas fa-globe"></i> Sitio Web
+                                        <span class="required">*</span>
+                                    </label>
+                                    <input 
+                                        type="url" 
+                                        class="form-control" 
+                                        id="sitioWeb" 
+                                        name="sitioWeb" 
+                                        placeholder="https://ejemplo.com"
+                                        autocomplete="url"
+                                        required>
+                                    <div class="invalid-feedback" id="errorSitio"></div>
+                                    <small class="form-text text-muted">
+                                        Ejemplo: https://www.miempresa.com
+                                    </small>
+                                </div>
+
+                                <!-- Botones de acción -->
+                                <div class="d-grid gap-3 d-sm-flex mt-4">
+                                    <button type="submit" class="btn btn-primary btn-lg" id="btnEnviar">
+                                        <i class="fas fa-paper-plane"></i> Enviar
+                                    </button>
+                                    <button type="reset" class="btn btn-outline-secondary btn-lg" id="btnCancelar">
+                                        <i class="fas fa-times"></i> Cancelar
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Información adicional -->
+                    <div class="row mt-5">
+                        <div class="col-12">
+                            <div class="card">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-shield-alt text-success"></i> Validación de Datos
+                                    </h5>
+                                    <p class="card-text">
+                                        El formulario valida automáticamente:
+                                    </p>
+                                    <ul class="mb-0">
+                                        <li><strong>Nombre:</strong> Mínimo 3 caracteres, solo letras y espacios</li>
+                                        <li><strong>Usuario:</strong> Mínimo 3 caracteres, solo letras, números y guiones bajos</li>
+                                        <li><strong>Fecha:</strong> No puede ser futura, debe estar en formato válido</li>
+                                        <li><strong>Email:</strong> Debe tener formato válido (usuario@servidor.com)</li>
+                                        <li><strong>Sitio Web:</strong> Debe ser una URL válida (https://ejemplo.com)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>
+                        <strong>Evaluación 03</strong> - Desarrollo de Aplicaciones Web con JavaScript
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>
+                        INACAP © 2026 | Todos los derechos reservados
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Script personalizado -->
+    <script src="/formulario.js"></script>
+</body>
+</html>

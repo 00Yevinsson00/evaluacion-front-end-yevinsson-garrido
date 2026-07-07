@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Evaluación 03 - Tabla de Usuarios con DataTables">
+    <meta name="author" content="Estudiante INACAP">
+    <title>Evaluación 03 - Tabla de Usuarios | Aplicación Web</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- DataTables CSS -->
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/responsive/2.4.1/css/responsive.bootstrap5.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.bootstrap5.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome para iconos -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-chart-table"></i>
+                <strong>EV03</strong>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="/">
+                            <i class="fas fa-home"></i> Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/formulario">
+                            <i class="fas fa-edit"></i> Formulario
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main>
+        <div class="container">
+            <!-- Encabezado de página -->
+            <div class="page-header">
+                <h1 class="page-title">
+                    <i class="fas fa-users"></i> Tabla de Usuarios
+                </h1>
+                <p class="page-subtitle">
+                    Visualiza y gestiona los datos de usuarios obtenidos desde la API externa. 
+                    Utiliza los controles de búsqueda y filtrado para encontrar la información que necesitas.
+                </p>
+            </div>
+
+            <!-- Alertas de estado -->
+            <div id="alertContainer"></div>
+
+            <!-- Tabla de usuarios -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card shadow-lg">
+                        <div class="card-header">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span>
+                                    <i class="fas fa-database"></i> Registro de Usuarios
+                                </span>
+                                <button class="btn btn-sm btn-light" id="btnRefresh" title="Actualizar datos">
+                                    <i class="fas fa-sync-alt"></i> Actualizar
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table id="usuariosTable" class="table table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>
+                                                <i class="fas fa-hashtag"></i> ID
+                                            </th>
+                                            <th>
+                                                <i class="fas fa-user"></i> Nombre
+                                            </th>
+                                            <th>
+                                                <i class="fas fa-at"></i> Usuario
+                                            </th>
+                                            <th>
+                                                <i class="fas fa-envelope"></i> Email
+                                            </th>
+                                            <th>
+                                                <i class="fas fa-phone"></i> Teléfono
+                                            </th>
+                                            <th>
+                                                <i class="fas fa-globe"></i> Sitio Web
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <!-- Los datos se cargarán aquí mediante JavaScript -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Información adicional -->
+            <div class="row mt-5">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="fas fa-info-circle text-info"></i> Información
+                            </h5>
+                            <p class="card-text">
+                                Esta tabla muestra los datos de usuarios obtenidos desde la API externa 
+                                <strong>jsonplaceholder.com</strong>. Los datos se cargan automáticamente 
+                                al abrir la página.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                <i class="fas fa-lightbulb text-warning"></i> Sugerencias
+                            </h5>
+                            <p class="card-text">
+                                Utiliza la barra de búsqueda para filtrar usuarios por nombre, email o usuario. 
+                                Haz clic en los encabezados de las columnas para ordenar los datos.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>
+                        <strong>Evaluación 03</strong> - Desarrollo de Aplicaciones Web con JavaScript
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p>
+                        INACAP © 2026 | Todos los derechos reservados
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.4.1/js/dataTables.responsive.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.4.1/js/responsive.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Script personalizado -->
+    <script src="/app.js"></script>
+</body>
+</html>
